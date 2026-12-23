@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>INDONESIA HS CODE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h2>◆ SMART FINDER</h2><small>· HS CODE ANALYTICS</small><a href="#overview">◈ Overview</a><a href="#explorer">⌕
+        HS Explorer</a><a href="#distribution">▥ Distribusi BM</a><a href="#ranking">▤ Ranking Lartas</a><a href="#"
+        id="openDatabase">⬇ Download File Excel</a><a href="#" id="openGallery">Support us! 💛 </a>
+    </aside>
+    <main>
+      <header id="overview">
+        <div>
+          <p class="eyebrow"></p>
+          <h1>HS Code Dashboard</h1>
+          <p>Bea Masuk · Satuan Wajib · Preferensi FTA · Lartas (larangan dan Batasan)</p>
+        </div><span class="badge">● Sumber BTKI & INSW INTR</span>
+      </header>
+      <section class="metrics" id="metrics"></section>
+      <div class="columns">
+        <section class="panel" id="explorer">
+          <h2>⌕ HS Code Explorer</h2>
+          <div class="search"><input id="hs" maxlength="8" placeholder="Masukkan 8 digit HS Code"><button id="find"
+              disabled>Cari HS</button></div>
+          <div class="statgrid" id="detail"></div><button class="light" id="showLartas">Lihat seluruh Lartas ↗</button>
+        </section>
+        <section class="panel">
+          <h2>✦ 3 Rekomendasi FTA dengan Tarif Terendah</h2>
+          <div id="fta"></div>
+          <p class="muted">Tarif FTA lainnya tersedia di File Excel.</p>
+        </section>
+      </div>
+      <div class="columns">
+        <section class="panel" id="distribution">
+          <h2>▥ Jumlah HS Code per Tarif Bea Masuk ⭐</h2>
+          <div id="bars"></div>
+        </section>
+        <section class="panel" id="ranking">
+          <h2>▤ HS Code dengan Lartas Terbanyak</h2>
+          <div id="top"></div>
+        </section>
+      </div>
+      <p class="muted">
+      <p class="muted">Help : <a href="https://www.linkedin.com/in/athan-simanjuntak-1803983a9" target="_blank">Klik di sini</a></p>
+      </p>
+    </main>
+  </div>
+  <div class="backdrop" id="backdrop" role="dialog" aria-modal="true">
+    <div class="dialog">
+      <div class="dialoghead">
+        <h2 id="modalTitle">Detail</h2><button id="close">✕ Tutup</button>
+      </div><input id="filter" placeholder="Cari dalam tabel...">
+      <div class="tablebox">
+        <table>
+          <thead id="thead"></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <div class="pager"><button id="prev">← Sebelumnya</button><span id="pages"></span><button id="next">Berikutnya
+          →</button></div>
+    </div>
+  </div>
+  <!-- Popup untuk Database Excel dan Galeri Gambar -->
+  <div id="extraMenuOverlay" class="extra-menu-overlay" role="dialog" aria-modal="true" aria-labelledby="extraMenuTitle"
+    hidden>
+    <div class="extra-menu-dialog">
+      <div class="extra-menu-header">
+        <h2 id="extraMenuTitle">Detail</h2>
+        <button type="button" id="closeExtraMenu">✕ Tutup</button>
+      </div>
+      <div class="extra-menu-body">
+        <div class="columns extra-panels">
+          <section class="panel" id="database">
+            <h2>⬇ Download Database Original</h2>
+            <p class="muted">Unduh Excel sumber: Tarif, Tarif Preferensi, Lartas.</p><button id="downloadExcel">⬇
+              Download HS Code.xlsx</button>
+            <p id="downloadStatus" class="muted" aria-live="polite"></p>
+          </section>
+          <section class="panel" id="gallery">
+            <h2></h2>
+            <p class="muted"></p>
+            <div id="galleryItems" class="gallery-grid single-image"></div><label class="upload-label"
+              for="galleryUpload"></label><input type="file" id="galleryUpload"
+              accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
