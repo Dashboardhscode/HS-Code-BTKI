@@ -1,0 +1,1 @@
+Letakkan gambar PNG/JPG/WebP/GIF di folder ini, lalu jalankan build_gallery.py dan export_portable.py.
